@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ottawa County Community Resource Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        .filter-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .filter-button.active {
+            background-color: #0d9488; /* bg-teal-600 */
+            color: white;
+            font-weight: 600;
+        }
+        .resource-card {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform-origin: top;
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Make cards in grid same height */
+        }
+        .card-content {
+            flex-grow: 1;
+        }
+        .card-actions {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <h1 class="text-3xl font-extrabold text-teal-700">Ottawa County Community Resources</h1>
+            <p class="mt-1 text-lg text-gray-600">A directory of services for crisis, mental health, substance use, and basic needs.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Filter Buttons -->
+        <div class="mb-8">
+            <h2 class="text-xl font-semibold mb-3">Filter by Category:</h2>
+            <div id="filter-buttons" class="flex flex-wrap gap-2">
+                <button class="filter-button active bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="all">Show All</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="crisis">Crisis / 211</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="food">Food</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="housing">Housing</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="financial">Financial / Employment</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="mental-health">Mental Health</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="substance-recovery">Substance Recovery</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="health-care">Health Care</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="senior-services">Senior Services</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="veteran-services">Veteran Services</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="adult-programming">Adult Programming</button>
+                <button class="filter-button bg-white shadow-sm border border-gray-200 text-gray-700 py-2 px-4 rounded-full text-sm font-medium" data-filter="other">Other Resources</button>
+            </div>
+        </div>
+
+        <!-- Resource Grid -->
+        <div id="resource-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Crisis -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-red-500" data-category="crisis">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Call 2-1-1</h3>
+                    <p class="text-gray-600 mt-2">Information about resources closest to you. 24 hours a day 7 days a week, including non-healthcare related needs.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:211" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 2-1-1</a>
+                    <a href="https://call-211.org" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-500 hover:underline">call-211.org</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-red-500" data-category="crisis mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">National Suicide Prevention Lifeline</h3>
+                    <p class="text-gray-600 mt-2">Call and Text 3-digit code</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:988" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call or Text: 988</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-red-500" data-category="crisis mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Crisis Text Line</h3>
+                    <p class="text-gray-600 mt-2">Text "HOME" to 741741</p>
+                </div>
+                 <div class="p-6 pt-0 card-actions">
+                    <p class="text-lg font-semibold text-teal-600">Text "HOME" to 741741</p>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-red-500" data-category="crisis mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Ottawa Community Mental Health 24-Hour Helpline</h3>
+                    <p class="text-gray-600 mt-2">Access Center – 616-393-5681 (Eligibility for services)</p>
+                </div>
+                 <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-4357" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Holland: 616-396-4357</a>
+                    <a href="tel:616-842-4357" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Grand Haven: 616-842-4357</a>
+                    <a href="tel:1-866-512-4357" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Toll Free: 1-866-512-4357</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-red-500" data-category="crisis veteran-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Veterans Crisis Line</h3>
+                    <p class="text-gray-600 mt-2">Press 1</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:1-800-273-8255" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 1-800-273-8255 (press 1)</a>
+                    <p class="text-lg font-semibold text-teal-600">Send a Text to 838255</p>
+                </div>
+            </div>
+
+            <!-- Food -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Christian Fellowship Assembly</h3>
+                    <p class="text-gray-600 mt-2">9930 64th Ave, Allendale</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-895-7614" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-895-7614</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">LOVE INC Allendale</h3>
+                    <p class="text-gray-600 mt-2">6633 Lake Michigan Dr, Allendale. Office hours M-F 9a-2p. Must bring photo ID and current utility bill.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-895-5683" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-895-5683</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Replenish GVSU Pantry</h3>
+                    <p class="text-gray-600 mt-2">(GVSU students only) Kirkhof Center 0074, Allendale. M-F 12p-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-331-7867" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-331-7867</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Coopersville Cares</h3>
+                    <p class="text-gray-600 mt-2">180 68th Ave, Coopersville. Office hours M-Th 9a-2p. Pantry hours Tues and Th 10a-12p and Tues evenings 5:30p-6:30p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-997-8602" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-997-8602</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">LOVE INC Grand Haven</h3>
+                    <p class="text-gray-600 mt-2">326 Ferry St, Grand Haven. M-F 9a-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-846-2701" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-846-2701</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food other">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">St. John’s Episcopal Church</h3>
+                    <p class="text-gray-600 mt-2">524 Washington Ave, Grand Haven. Free take home meals – take out only W 5:30p-6:30p, Sun 1p-2p. Also has washer/dryer & shower (Mon-Thurs. 10a-2p).</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-6260" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-842-6260 ext 21</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">The Salvation Army Grand Haven</h3>
+                    <p class="text-gray-600 mt-2">310 N Despelder St, Grand Haven. M-F 9a-3p. All food pantry visits are appointment only. Must bring photo ID and current mail. Zip codes: 49401, 49403, 49404, 49409, 49417, 49430, 49435, 49448, or 49456. Can also help with rent & utilities.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-3380" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-842-3380 ext 200</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">East Side Food Pantry</h3>
+                    <p class="text-gray-600 mt-2">(through Heights of Hope) at Calvary Reformed Church. 995 E. 8th St, Holland. M & W 10a-11:30a, F 3p-4:30p. Serves only residents of Holland Heights. Must bring photo ID.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-392-8559" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-392-8559 ext 18</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Holland First Assembly of God</h3>
+                    <p class="text-gray-600 mt-2">1331 E. 16th St, Holland. Call for hours/appointments.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-5646" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-5646</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">St. Vincent De Paul Center</h3>
+                    <p class="text-gray-600 mt-2">170 W. 13th St, Holland. M & W 3p-8p, Sat 12p-4p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-394-0676" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-394-0676</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">The Salvation Army Holland</h3>
+                    <p class="text-gray-600 mt-2">104 Clover St, Holland. Food pantry by appointment only.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-392-4461" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-392-4461</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Community Action House</h3>
+                    <p class="text-gray-600 mt-2">345 W. 14th St, Holland. Food pantry is appointment only.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-392-2368" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-392-2368</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Holland Community Kitchen</h3>
+                    <p class="text-gray-600 mt-2">Western Theological Seminary. 101 E. 13th St, Holland. Free community meals on M-F 11a-12:30p, Sat & Sun 9a-10:30a.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-566-1417" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-566-1417</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Holland Drop In Center Mental Health Recovery</h3>
+                    <p class="text-gray-600 mt-2">636 Hastings Ave #120, Holland. M-Sat 9a-4p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-355-2207" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-355-2207</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Jehovah Jireh Ministries of West Michigan</h3>
+                    <p class="text-gray-600 mt-2">4055 VanBuren St, Hudsonville. W 11:30a-5:30p, Sat 8a – 1p. Bring ID and your own boxes/bags.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-209-7688" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-209-7688</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food adult-programming">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Love Your Neighbor</h3>
+                    <p class="text-gray-600 mt-2">3300 Van Buren St, Hudsonville. M-F 9a-4p. Also has free financial classes.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-662-3300" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-662-3300</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">The People Center</h3>
+                    <p class="text-gray-600 mt-2">307 E. Exchange, Spring Lake. M & W 11a-3p. Must bring photo ID. Call first for appointment.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-844-6710" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-844-6710</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Harvest Stand Ministries</h3>
+                    <p class="text-gray-600 mt-2">100 Pine St Ste 100, Zeeland. M 9a-3p, W 1p-6p, and Th 9a-12p. Must have valid photo ID and proof of address. Serves only Zeeland area. By appointment only.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-748-6003" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-748-6003</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-green-500" data-category="food financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">MI Bridges</h3>
+                    <p class="text-gray-600 mt-2">F.O.R. (Food and Other Resources)</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:1-888-544-8773" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 1-888-544-8773</a>
+                </div>
+            </div>
+
+            <!-- Housing -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Good Samaritan Ministries</h3>
+                    <p class="text-gray-600 mt-2">Ottawa County’s Housing Authority/HARA. 513 E. 8th St Suite 25, Holland.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-392-7159" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-392-7159</a>
+                    <p class="text-gray-600">hello@goodsamottawa.org</p>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Holland Rescue Mission – Men</h3>
+                    <p class="text-gray-600 mt-2">166 S. River St, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-2200" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-2200</a>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Holland Rescue Mission – Women</h3>
+                    <p class="text-gray-600 mt-2">356 Fairbanks Ave, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-2200" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-2200</a>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Degage Ministries – Women</h3>
+                    <p class="text-gray-600 mt-2">144 S. Division Ave, Grand Rapids. Work programs. Can help obtain identification.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-454-1661" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-454-1661</a>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Mel Trotter Ministries</h3>
+                    <p class="text-gray-600 mt-2">225 Commerce Ave SW, Grand Rapids</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-454-8249" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-454-8249</a>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Guiding Light Mission – Men</h3>
+                    <p class="text-gray-600 mt-2">255 S. Division Ave, Grand Rapids. Work programs.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-451-0236" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-451-0236</a>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Muskegon Rescue Mission</h3>
+                    <p class="text-gray-600 mt-2">400 W. Laketon Ave, Muskegon. Need picture ID and min. age 18.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:231-727-6085" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: (231) 727-6085</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">My House Ministry</h3>
+                    <p class="text-gray-600 mt-2">96 West 15th Street Suite 306, Holland. Housing & Restorative programs for women/children of domestic violence.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-953-0772" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-953-0772 ext 1</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Lakeshore Habitat for Humanity</h3>
+                    <p class="text-gray-600 mt-2">12727 Riley St, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-393-8001" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-393-8001</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-blue-500" data-category="housing health-care">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Safe Families for Children – Bethany Christian Services</h3>
+                    <p class="text-gray-600 mt-2">901 Eastern Ave NE, Grand Rapids. Provides a host home for children of homeless parents. Average stay 45 days. NOT foster care. Parents maintain custody.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:1-855-273-7233" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 1-855-273-7233</a>
+                    <p class="text-gray-600">misafefamilies@bethany.org</p>
+                </div>
+            </div>
+
+            <!-- Financial / Employment -->
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-yellow-500" data-category="financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Transportation: Harbor Transit – Free</h3>
+                    <p class="text-gray-600 mt-2">Hours: Mon-Fri 6a-6p, Sat 9a-4p, Sun 8a-12:30p (Advanced reservation)</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-3200" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: (616) 842-3200</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-yellow-500" data-category="financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Manpower</h3>
+                    <p class="text-gray-600 mt-2">12331 James Street, Unit 30, Holland. M-F 8a-5p, Sa 8:45a-12:30p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-748-2000" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-748-2000</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-yellow-500" data-category="financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Michigan Rehabilitation Services</h3>
+                    <p class="text-gray-600 mt-2">121 Clover Street, Holland.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-395-8495" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-395-8495</a>
+                    <p class="text-gray-600">MRS-CustomerAssistance@michigan.gov</p>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-yellow-500" data-category="financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">West Michigan Works</h3>
+                    <p class="text-gray-600 mt-2">121 Clover Street, Holland. M-F 8a-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-2154" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-2154</a>
+                </div>
+            </div>
+
+            <!-- Senior Services -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">The Little Red House (Adult Day Care)</h3>
+                    <p class="text-gray-600 mt-2">311 E. Exchange St, Spring Lake. M-F 7a-6p. Hourly rate, scholarships available.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-846-5720" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-846-5720</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Senior Resources</h3>
+                    <p class="text-gray-600 mt-2">560 Seminole Rd, Muskegon. Will Serve North Ottawa County.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:231-733-8655" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 231-733-8655</a>
+                    <a href="tel:1-800-442-0054" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Toll Free: 1-800-442-0054</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Daybreak Norton Shores (Adult Day Care)</h3>
+                    <p class="text-gray-600 mt-2">572 Lake Forest Lane, Norton Shores. M-F 8a-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:231-206-0690" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 231-206-0690</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Life Circles (PACE Partnership) South</h3>
+                    <p class="text-gray-600 mt-2">12330 James St H-10, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-582-3114" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-582-3114</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Evergreen Commons (Adult Day Care)</h3>
+                    <p class="text-gray-600 mt-2">55 West 16th St, Holland. M-F 8a -4p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-355-5118" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-355-5118</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Simmons Moka (Adult Day Care Center)</h3>
+                    <p class="text-gray-600 mt-2">444 32nd St, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-9049" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-9049</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Four Pointes Center for Successful Aging</h3>
+                    <p class="text-gray-600 mt-2">1051 S. Beacon Blvd, Grand Haven. M-Th 9a-3p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-9210" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-842-9210</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">CarePatrol of West MI Lakeshore</h3>
+                    <p class="text-gray-600 mt-2">Senior placement and care (assisted living, memory care, in-home care, etc.).</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-377-9572" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-377-9572</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-purple-500" data-category="senior-services mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Senior Reach Ottawa County</h3>
+                    <p class="text-gray-600 mt-2">Serving adults 60 years old +</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:877-588-4357" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 877-588-4357</a>
+                </div>
+            </div>
+
+            <!-- Mental Health -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Pine Rest Holland</h3>
+                    <p class="text-gray-600 mt-2">926 S. Washington #210, Holland. M-Th 8:30a-8p, F 8:30a-3p. New patients: 866-852-4001. After hours emergency: 616-455-9200 or 800-678-5500.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-820-3780" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-820-3780</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Pine Rest North Shore</h3>
+                    <p class="text-gray-600 mt-2">17325 Van Wagoner Rd, Spring Lake. M-Th 8a-6:30p, F 8a-3p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-847-5145" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-847-5145</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health crisis">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Pine Rest Grand Rapids Psychiatric Urgent Care</h3>
+                    <p class="text-gray-600 mt-2">300 68th Street SE Bldg E (Entrance E1) Grand Rapids. 10a-8p, Everyday.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-455-9200" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-455-9200</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Encourage Counseling</h3>
+                    <p class="text-gray-600 mt-2">607 Heritage Court, Holland. M 9a-6p, Tu-Th 8:30a-6p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-6172" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-6172</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Beacon of Hope Christian Counseling</h3>
+                    <p class="text-gray-600 mt-2">225 W. 30th St, Holland & 6265 8th Ave, Grandville</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-594-5380" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-594-5380</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Bethany Christian Services</h3>
+                    <p class="text-gray-600 mt-2">11335 James St, Holland (M-Th 10a-9p, F 10a-3p) & 1475 Robbins Rd, Grand Haven (M-Th 9a-8p)</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-0623" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-0623</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Mosaic Counseling (formerly Tri-Cities Ministries)</h3>
+                    <p class="text-gray-600 mt-2">1703 S. Despelder St., Grand Haven. M-F 9a-4p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-9160" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-842-9160</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-indigo-500" data-category="mental-health crisis health-care">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Trinity Health Hospital ER (Secured facility)</h3>
+                    <p class="text-gray-600 mt-2">1500 E. Sherman Blvd., Muskegon</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:231-672-2000" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: (231) 672-2000</a>
+                </div>
+            </div>
+
+            <!-- Health Care -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-pink-500" data-category="health-care">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Maternal Infant Health Program</h3>
+                    <p class="text-gray-600 mt-2">Holland, Grand Haven, Hudsonville</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-5266" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Holland: 616-396-5266</a>
+                    <a href="tel:616-846-8360" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Grand Haven: 616-846-8360</a>
+                    <a href="tel:616-669-0040" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Hudsonville: 616-669-0040</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-pink-500" data-category="health-care housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Family Life Center Home</h3>
+                    <p class="text-gray-600 mt-2">Allendale. Provides housing, programing, and baby supplies for pregnant women 18+. 24 hour emergency.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-895-8336" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-895-8336</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-pink-500" data-category="health-care">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Ottawa Pathways to Better Health</h3>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-393-5601" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-393-5601</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-pink-500" data-category="health-care">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">The Community Health Center</h3>
+                    <p class="text-gray-600 mt-2">336 S. River Ave, Holland. M-F 8a-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-394-3788" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-394-3788</a>
+                </div>
+            </div>
+
+            <!-- Adult Programming -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-cyan-500" data-category="adult-programming financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Love Your Neighbor</h3>
+                    <p class="text-gray-600 mt-2">3300 Van Buren St, Hudsonville. M-F 9a-4p. Free financial classes.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-662-3300" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-662-3300</a>
+                    <p class="text-gray-600">connection@lovewm.org</p>
+                </div>
+            </div>
+             <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-cyan-500" data-category="adult-programming">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">70×7 Life Recovery</h3>
+                    <p class="text-gray-600 mt-2">97 W. 22nd St, Holland. M-F 8a-5p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-796-0685" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-796-0685</a>
+                </div>
+            </div>
+
+            <!-- Veteran Services -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-500" data-category="veteran-services">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Make the Connection</h3>
+                    <p class="text-gray-600 mt-2">Connects veterans with resources.</p>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-500" data-category="veteran-services other">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Caption Call</h3>
+                    <p class="text-gray-600 mt-2">Phone services for persons with hearing loss.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:877-872-7260" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 877-872-7260</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-500" data-category="veteran-services food financial housing">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">West Michigan Veterans Assistance Program</h3>
+                    <p class="text-gray-600 mt-2">620 Century Ave SW, Grand Rapids. Food pantry, public store, financial assistance, limited housing, education programming. Serves Allegan, Barry, Ionia, Kent, Muskegon, and Ottawa.</p>
+                </div>
+            </div>
+           
+            <!-- Substance Recovery -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Reach for Recovery Holland (formerly OAR)</h3>
+                    <p class="text-gray-600 mt-2">483 Century Lane, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-5284" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-5284</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Pathways/Arbor Circle</h3>
+                    <p class="text-gray-600 mt-2">412 Century Lane, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-396-2301" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-396-2301</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Catholic Charities West Michigan (Adolescents)</h3>
+                    <p class="text-gray-600 mt-2">355 Settlers Rd, Holland</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-796-9595" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-796-9595</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Reach for Recovery Grand Haven (formerly OAR)</h3>
+                    <p class="text-gray-600 mt-2">700 Washington Ave #220, Grand Haven</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-6710" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 616-842-6710</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery mental-health">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Pine Rest Spring Lake</h3>
+                    <p class="text-gray-600 mt-2">17325 Van Wagoner Rd, Spring Lake</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:866-852-4001" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 866-852-4001</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-orange-500" data-category="substance-recovery">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Mercy Health Life Counseling</h3>
+                    <p class="text-gray-600 mt-2">125 E. Southern Ave, Muskegon. Walk-ins available.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:231-726-3582" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 231-726-3582</a>
+                </div>
+            </div>
+
+            <!-- Other Resources -->
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-400" data-category="other">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Secretary of State</h3>
+                    <p class="text-gray-600 mt-2">Holland – 587 E 8th St. Hudsonville – 5211 Cherry Ave. Grand Haven – 1110 Robbins Rd. M,T,Th,F 9a-5p, W 11a-7p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:1-888-767-6424" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 1-888-SOS-MICH (767-6424)</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-400" data-category="other financial">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Social Security Administration</h3>
+                    <p class="text-gray-600 mt-2">657 Hastings Ave, Holland. M-F 9a-4p.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:1-877-223-6062" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: 1-877-223-6062</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-400" data-category="other">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">St. Patrick’s Church</h3>
+                    <p class="text-gray-600 mt-2">920 Fulton Ave. (M-F 8a-5p)</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-842-0001" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: (616) 842-0001</a>
+                </div>
+            </div>
+            <div class="resource-card bg-white rounded-lg shadow-lg overflow-hidden border-t-4 border-gray-400" data-category="other">
+                <div class="p-6 card-content">
+                    <h3 class="text-xl font-bold text-gray-900">Covenant Life Care Ministry</h3>
+                    <p class="text-gray-600 mt-2">Build bunk beds and wheelchair ramps.</p>
+                </div>
+                <div class="p-6 pt-0 card-actions">
+                    <a href="tel:616-847-2540" class="block text-lg font-semibold text-teal-600 hover:text-teal-700">Call: (616) 847-2540</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtonsContainer = document.getElementById('filter-buttons');
+            const resourceGrid = document.getElementById('resource-grid');
+            const resourceCards = resourceGrid.querySelectorAll('.resource-card');
+            
+            if (filterButtonsContainer) {
+                filterButtonsContainer.addEventListener('click', (e) => {
+                    const button = e.target.closest('.filter-button');
+                    if (!button) return;
+
+                    filterButtonsContainer.querySelectorAll('.filter-button').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    button.classList.add('active');
+
+                    const filterValue = button.dataset.filter;
+
+                    resourceCards.forEach(card => {
+                        const cardCategories = card.dataset.category.split(' ');
+                        
+                        if (filterValue === 'all' || cardCategories.includes(filterValue)) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
+
